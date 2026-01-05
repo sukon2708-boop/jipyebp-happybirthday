@@ -50,23 +50,23 @@ h1{
   box-shadow:0 10px 25px rgba(251,111,146,.45);
 }
 
-/* WHEEL */
+/* ---------- WHEEL (ปรับขนาด) ---------- */
 #wheel{
-  width:250px;
-  height:250px;
+  width:320px;       /* เพิ่มจาก 250px */
+  height:320px;      /* เพิ่มจาก 250px */
   margin:0 auto;
   border-radius:50%;
   position:relative;
   overflow:hidden;
-  border:8px solid #fff;
-  box-shadow:0 20px 40px rgba(251,111,146,.45);
+  border:10px solid #fff;  /* ปรับขอบให้สมดุล */
+  box-shadow:0 25px 50px rgba(251,111,146,.45);
 }
 
 #wheel:before{
-  content:'';
-  position:absolute;
-  inset:6px;
-  border-radius:50%;
+  content:''; 
+  position:absolute; 
+  inset:8px; 
+  border-radius:50%; 
   border:3px solid rgba(255,255,255,.4);
   z-index:10;
 }
@@ -77,16 +77,16 @@ h1{
   transition:transform 6s cubic-bezier(0,.99,.44,.99);
 }
 
-/* SECTIONS */
+/* SECTIONS (ปรับให้ใหญ่เท่ากับวงล้อ) */
 #wheel .sec{
   position:absolute;
   width:0;
   height:0;
   border-style:solid;
-  border-width:130px 75px 0;
-  transform-origin:75px 129px;
-  left:50px;
-  top:-4px;
+  border-width:165px 95px 0;   /* เพิ่มขนาด */
+  transform-origin:95px 164px; /* ปรับ origin ให้ตรงกับ border */
+  left:60px;                   /* ปรับให้อยู่กลางวงล้อ */
+  top:-5px;
 }
 
 .sec:nth-child(1){transform:rotate(60deg);border-color:#fb6f92 transparent;}
@@ -98,11 +98,11 @@ h1{
 
 .sec span{
   position:relative;
-  top:-95px;
-  left:-35px;
-  width:70px;
+  top:-120px;   /* เลื่อนให้อยู่กลางสามเหลี่ยม */
+  left:-45px;
+  width:90px;
   display:block;
-  font-size:14px;
+  font-size:16px;  /* ตัวอักษรใหญ่ขึ้น */
   font-weight:700;
   color:#fff;
   text-align:center;
@@ -179,6 +179,7 @@ h1{
     opacity:0;
   }
 }
+
 /* ===============================
    MOBILE FIX (ADD ONLY)
    =============================== */
@@ -255,12 +256,12 @@ body > *{
 
 <script>
 const items = [
-  "ความทรงจำ",
-  "รอยยิ้ม",
-  "หัวใจ",
-  "ช่วงเวลา",
-  "เสียงหัวเราะ",
-  "เรา"
+  "date night",
+  "กอดกัน 5 นาที",
+  "ของขวัญให้เธอ",
+  "เลี้ยงหมูกระทะ",
+  "เลี้ยงชาบู",
+  "พาไปเที่ยว"
 ];
 
 let spinning = false;

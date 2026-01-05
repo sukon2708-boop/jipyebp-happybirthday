@@ -16,6 +16,9 @@ body{
   align-items:center;
   background:linear-gradient(#fde2e6,#f7bfc8);
   font-family:'Fahkwang',sans-serif;
+  min-height: 100svh;
+  padding: 16px;
+  box-sizing: border-box;
 }
 
 /* ================= Envelope ================= */
@@ -32,6 +35,8 @@ body{
     0 8px 0 #e6527d,
     0 14px 30px rgba(230,82,125,.35);
   border-radius:4px;
+  transform: scale(1);
+  transition: transform 0.3s ease;
 }
 
 /* ================= Letter ================= */
@@ -50,8 +55,6 @@ body{
   box-shadow:0 4px 10px rgba(0,0,0,.15);
   z-index:0;
   overflow:hidden;
-
-  /* ⭐ แก้ตำแหน่งให้กึ่งกลางจริง */
   transform: translate(-50%, 140px);
   opacity:0;
   transition:
@@ -136,7 +139,7 @@ body{
 }
 
 .envelope.is-open .envelope__letter{
-  transform: translate(-50%, -90px); /* ⭐ อยู่กลางซองพอดี */
+  transform: translate(-50%, -90px);
   transition-delay: .15s;
   height:210px;
   z-index:3;
@@ -192,60 +195,23 @@ button{
   box-shadow:0 8px 20px rgba(251,111,146,.4);
 }
 
-/* overlay when zoom */
+/* overlay (เอาไว้แต่ไม่มืด) */
 .overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.35);
-  opacity:0;
-  pointer-events:none;
-  transition:.3s;
-  z-index:998;
+  display:none; /* ไม่โชว์พื้นหลังมืด */
 }
 
-.overlay.show{
-  opacity:1;
-  pointer-events:auto;
-}
-/* ===============================
-   MOBILE FIX (ADD ONLY)
-   =============================== */
-
-/* ให้ความสูงอิงจอมือถือจริง */
-body{
-  min-height: 100svh;
-  padding: 16px;
-  box-sizing: border-box;
-}
-
-/* จำกัดความกว้างเหมือนทุกหน้า */
-body > *{
-  max-width: 420px;
-}
-
-/* ซองจดหมายปรับขนาดอัตโนมัติในมือถือ */
-@media (max-width: 400px){
+/* ================= MOBILE SCALE ONLY ================= */
+@media (max-width: 420px){
   .envelope{
-    transform: scale(0.88);
+    transform: scale(0.9);
   }
 }
 
-/* จอเตี้ย (มือถือเล็ก / iPhone SE) */
-@media (max-height: 680px){
+@media (max-width: 360px){
   .envelope{
-    transform: scale(0.8);
-  }
-
-  .btn-group{
-    margin-top: 24px;
+    transform: scale(0.85);
   }
 }
-
-/* ป้องกันซูมเกินจอเวลาขยายจดหมาย */
-.envelope__letter.zoom{
-  max-height: 75svh;
-}
-
 </style>
 </head>
 
@@ -296,12 +262,11 @@ envelope.addEventListener("click", ()=>{
 letter.addEventListener("click",(e)=>{
   e.stopPropagation();
   letter.classList.toggle("zoom");
-  overlay.classList.toggle("show");
+  // overlay ไม่ toggle แล้ว
 });
 
 overlay.addEventListener("click",()=>{
-  letter.classList.remove("zoom");
-  overlay.classList.remove("show");
+  // overlay ไม่ทำอะไร
 });
 
 function goBack(){
