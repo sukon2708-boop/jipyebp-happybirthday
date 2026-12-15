@@ -2,7 +2,9 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Letter</title>
+
 
 <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@400;600&display=swap" rel="stylesheet">
 
@@ -212,6 +214,28 @@ button{
     transform: scale(0.85);
   }
 }
+
+/* ===============================
+   MOBILE SIZE FIX (ADD ONLY)
+   =============================== */
+
+/* ใช้ความสูงจอมือถือจริง */
+body{
+  min-height: 100svh;
+}
+
+/* กันเนื้อหาชิดขอบและป้องกันซูมแปลก */
+body{
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+
+/* ป้องกันหน้าเว็บกว้างเกินจอ */
+html{
+  overflow-x: hidden;
+}
+
 </style>
 </head>
 
@@ -222,10 +246,8 @@ button{
 <div class="envelope" id="envelope">
   <div class="envelope__letter" id="letter">
     <strong>ถึงเธอ </strong><br><br>
-    สุขสันต์วันเกิดนะครับ
-    ขอให้ทุกวันหลังจากนี้  
-    มีแต่ความสุข เสียงหัวเราะ  
-    และคนที่รักเธออยู่ข้าง ๆ เสมอ  
+ขอบคุณที่เกิดมาบนโลกนี้นะ 
+Happy birthday คนดี♥️ 
     <br><br>
   </div>
 
